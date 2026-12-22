@@ -96,19 +96,19 @@ private fun ProxyScreen() {
                 status = "Не удалось прочитать файл: ${it.message}"
             }
         }
-        val exportPicker = rememberLauncherForActivityResult(
-            ActivityResultContracts.CreateDocument("text/plain")
-        ) { uri ->
-            if (uri != null) {
-                runCatching {
-                    context.contentResolver.openOutputStream(uri)!!.bufferedWriter().use {
-                        it.write(ConfigStore.load(context) ?: error("Профиль не сохранён"))
-                    }
-                }.onSuccess {
-                    status = "Профиль экспортирован"
-                }.onFailure {
-                    status = "Не удалось экспортировать профиль: ${it.message}"
+    }
+    val exportPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/plain")
+    ) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.openOutputStream(uri)!!.bufferedWriter().use {
+                    it.write(ConfigStore.load(context) ?: error("Профиль не сохранён"))
                 }
+            }.onSuccess {
+                status = "Профиль экспортирован"
+            }.onFailure {
+                status = "Не удалось экспортировать профиль: ${it.message}"
             }
         }
     }
